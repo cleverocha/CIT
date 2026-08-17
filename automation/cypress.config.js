@@ -10,6 +10,6 @@ module.exports = defineConfig({
   },
   "env": {
     baseUrl: "https://serverest.dev/",
-    auth: ""
+    baseUrlFront: "https://front.serverest.dev/"
   }
 });

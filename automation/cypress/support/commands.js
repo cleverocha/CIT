@@ -57,15 +57,8 @@ Cypress.Commands.add('testDataCreateUser', () => {
       })
 });
 
-Cypress.Commands.add("getCurrentTestData", () => {
-    const setCurrentTestData = Cypress._.times(1, () => ({
-      name: faker.string.uuid(),
-      name: faker.commerce.productName(),
-      price: faker.commerce.price(),
-    }));
-
-    cy.writeFile('cypress/fixtures/products.json', mockProducts);
-    cy.readFile('./cypress/fixtures/example.json').then(content => { return content});
+Cypress.Commands.add("openLoginPage", () => {
+    cy.visit(`${Cypress.env("baseUrlFront")}`);
 });
 
 Cypress.Commands.add("loginViaAPI", (userEmail, userPassword) => {
@@ -86,7 +79,7 @@ Cypress.Commands.add("postUsers", (userData, isAdm = "false") => {
         cy.request({
             method: "POST",
             url: `${Cypress.env("baseUrl")}usuarios`,
-            body: { nome: userData.userName, email: userData.email, password: userData.password, administrador: isAdm},
+            body: { nome: userData.userName, email: userData.email, password: userData .password, administrador: isAdm},
             failOnStatusCode: false,
         headers: {
                 "Content-Type": "application/json",
