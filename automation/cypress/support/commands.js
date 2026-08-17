@@ -75,6 +75,58 @@ Cypress.Commands.add("loginViaAPI", (userEmail, userPassword) => {
     });
 });
 
+Cypress.Commands.add("createUserLoginViaAPI", (isAdmin="false") => {
+
+    cy.testDataCreateUser().then(() => {
+        cy.fixture('testDataCreateUser').then((userData) => {
+            cy.log(JSON.stringify(userData, null, 2));
+            cy.postUsers(userData, isAdmin).then((postUserResponse) => {
+                cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
+                        
+                    cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
+                        cy.statusCodeValidate(getUserData.status, 200);
+                        expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
+                        expect(userData.userName).to.be.eq(getUserData.body.nome);
+                        expect(userData.email).to.be.eq(getUserData.body.email);
+                        expect(userData.password).to.be.eq(getUserData.body.password);
+                    });
+                });
+            }).then(() => {
+                    cy.loginViaAPI(userData.email, userData.password).then((loginResponse) => {
+                    cy.statusCodeValidate(loginResponse.status, 200);
+                    })
+                })
+        })
+    })
+    
+});
+
+Cypress.Commands.add("loginSessionAPI", (userEmail, userPassword, name) => {
+    cy.session([userEmail, userPassword], () => {
+
+        cy.request({
+        method: "POST",
+        url: `${Cypress.env("baseUrl")}login`,
+        body: { email: userEmail, password: userPassword },
+        failOnStatusCode: false,
+       headers: {
+            "Content-Type": "application/json",
+        }
+    }).then((loginResponse) => {
+        cy.log(JSON.stringify(loginResponse, null, 2));
+        cy.pause()
+        window.localStorage.setItem("serverest/userEmail", JSON.stringify(loginResponse.body.email));
+        window.localStorage.setItem("serverest/userNome", JSON.stringify(name));
+        window.localStorage.setItem("serverest/userToken", JSON.stringify(loginResponse.body.authentication));
+        //window.localStorage.setItem("sessionStatus", true);
+    });
+    },
+    {
+        cacheAcrossSpecs: true,
+    })
+    
+});
+
 Cypress.Commands.add("postUsers", (userData, isAdm = "false") => {
         cy.request({
             method: "POST",

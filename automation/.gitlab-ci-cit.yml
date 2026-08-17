@@ -1,0 +1,20 @@
+stages:
+  - test
+
+cypress-test:
+  stage: test
+  image: cypress/included:latest
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - ~/.npm
+      - node_modules
+  script:
+    - npm ci
+    - npx cypress run
+  artifacts:
+    when: always
+    paths:
+      - cypress/screenshots
+      - cypress/videos
+    expire_in: 2 days
