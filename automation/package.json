@@ -1,5 +1,22 @@
 {
+  "name": "CIT TECH INTERVIEW",
+  "version": "1.0",
+  "main": "index.js",
+  "Script": {
+    "cy:run-ui": "cypress run --config-file config/cypress.dev.config.ts --env grepTags='@ui-tests'",
+    "cy:run-api": "cypress run --config-file config/cypress.dev.config.ts --env grepTags='@api-tests'"
+  },
   "devDependencies": {
-    "cypress": "^15.20.1"
+    "cypress": "^15.20.1",
+    "@cypress/grep": "^3.1.5",
+    "@faker-js/faker": "^8.0.2" 
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "axios": "^1.18.1", 
+    "cypress-mochawesome-reporter": "^3.5.0",
+    "cypress-multi-reporters": "^1.6.3",
+    "junit-report-merger": "^6.0.2",
+    "mocha-junit-reporter": "^2.2.0" 
   }
 }
