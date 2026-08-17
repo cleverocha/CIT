@@ -27,11 +27,11 @@ export default class CreateUser {
     // Label
 
     lblCreateUserTitle() {
-        return this.formCreateUserPage().find('h2');
+        return this.mainCreateUserPage().find('h2');
     }
 
     lblCreateUserPageText(text) {
-        return this.formCreateUserPage().contains(text);
+        return this.mainCreateUserPage().contains(text);
     }
 
     // Input field
@@ -68,7 +68,7 @@ export default class CreateUser {
 
     cardCreateUserPage() {
         this.imgCreateUserPageLogo();
-        this.lblCreateUserPageTitle().contains('Cadastro');
+        this.lblCreateUserTitle().contains('Cadastro');
         this.inputCreateUserPageName();
         this.inputCreateUserPageName().should('have.attr', 'placeholder', 'Digite seu nome');
         this.inputCreateUserPageEmail();
@@ -76,7 +76,7 @@ export default class CreateUser {
         this.inputCreateUserPagePassword();
         this.inputCreateUserPagePassword().should('have.attr', 'placeholder', 'Digite sua senha');
         this.checkboxCreateUserPageAdmin();
-        this.lblCreateUserPageText().contains('Cadastrar como administrador?');
+        this.lblCreateUserPageText('Cadastrar como administrador?');
         this.btnCreateUserPageCadastrar();
         this.lblCreateUserPageText('Já é cadastrado?');
         this.btnCreateUserPageEntrar();
@@ -102,6 +102,10 @@ export default class CreateUser {
         })
     }
 
+    clickOnCreateUserPageAdminCheckbox() {
+        this.checkboxCreateUserPageAdmin().should('be.visible').check({ force: true});
+    }
+
     clickOnCreateUserPageEntrar() {
         this.btnCreateUserPageEntrar().should('be.visible').click({ force: true}).then(() => {
             loginPage.cardLoginPage();
@@ -115,9 +119,9 @@ export default class CreateUser {
         })
     }
 
-    clickOnCreateUserPageCadastrarAdmin() {
+    clickOnCreateUserPageCadastrarAdmin(userName) {
         this.btnCreateUserPageCadastrar().should('be.visible').click({ force: true}).then(() => {
-            //Add user page
+            homePage.cardHomePageAdmin(userName);
         })
     }
 

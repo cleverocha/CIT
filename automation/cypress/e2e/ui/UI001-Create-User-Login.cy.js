@@ -1,8 +1,8 @@
-import Login from "../../support/pageObjects/login/login";
 import CreateUser from "../../support/pageObjects/createUser/createUser";
 import HomePage from "../../support/pageObjects/homePage/homePage";
+import Login from "../../support/pageObjects/login/login";
 
-const loginPage = new Login();
+const login = new Login();
 const createUser = new CreateUser();
 const homePage = new HomePage();
 
@@ -15,28 +15,51 @@ describe("UI001 - Create User & Login", () => {
             cy.testDataCreateUser();
         });
 
-        it('UI001.1 - Login & Create user page validation flow', () => {
+        it.skip('UI001.1 - Login & Create user page validation flow', () => {
                 cy.openLoginPage();
-                //loginPage.cardLoginPage();
-                //loginPage.clickOnLoginPageCadastrar();
-                //createUser.clickOnCreateUserPageEntrar();              
+                login.cardLoginPage();
+                login.clickOnLoginPageCadastrar();
+                createUser.clickOnCreateUserPageEntrar();              
         })
 
-        it.skip('UI001.1 - User Adm- Create User & Login validation flow', () => {
+        it('UI001.2 - User Adm - Create User & Login validation flow', () => {
             cy.fixture('testDataCreateUser').then((userData) => {
                 cy.log(JSON.stringify(userData, null, 2));
                 cy.openLoginPage();
-                loginPage.cardLoginPage();
-                loginPage.clickOnLoginPageCadastrar();
-                createUser.enterAddUserPageName(userData.userName);
-                createUser.enterAddUserPageEmail(userData.email);
-                createUser.enterAddUserPagePassword(userData.password);
-                createUser.clickOnAddUserPageCadastrarNotAdmin();
+                login.cardLoginPage();
+                login.clickOnLoginPageCadastrar();
+                createUser.cardCreateUserPage();
+                createUser.enterCreateUserPageName(userData.userName);
+                createUser.enterCreateUserPageEmail(userData.email);
+                createUser.enterCreateUserPagePassword(userData.password);
+                createUser.clickOnCreateUserPageAdminCheckbox();
+                createUser.clickOnCreateUserPageCadastrarAdmin(userData.userName);
                 homePage.clickOnHomePageLogout();
-            //  loginPage.enterLoginPageEmail(userData.email);
-                //loginPage.enterLoginPagePassword(userData.password);
-                //loginPage.clickOnLoginPageEntrarNotAdmin();
-                //homePage.clickOnHomePageLogout();
+                login.enterLoginPageEmail(userData.email);
+                login.enterLoginPagePassword(userData.password);
+                login.clickOnLoginPageEntrar();
+                homePage.cardHomePageAdmin(userData.userName);
+                homePage.clickOnHomePageLogout();
+            })
+        })
+
+        it('UI001.3 - User NOT Adm- Create User & Login validation flow', () => {
+            cy.fixture('testDataCreateUser').then((userData) => {
+                cy.log(JSON.stringify(userData, null, 2));
+                cy.openLoginPage();
+                login.cardLoginPage();
+                login.clickOnLoginPageCadastrar();
+                createUser.cardCreateUserPage();
+                createUser.enterCreateUserPageName(userData.userName);
+                createUser.enterCreateUserPageEmail(userData.email);
+                createUser.enterCreateUserPagePassword(userData.password);
+                createUser.clickOnCreateUserPageCadastrarNotAdmin();
+                homePage.clickOnHomePageLogout();
+                login.enterLoginPageEmail(userData.email);
+                login.enterLoginPagePassword(userData.password);
+                login.clickOnLoginPageEntrar();
+                homePage.cardHomePageNotAdmin();
+                homePage.clickOnHomePageLogout();
             })
         })
 

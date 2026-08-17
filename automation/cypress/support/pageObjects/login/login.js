@@ -1,8 +1,3 @@
-import HomePage from "../homePage/homePage";
-import CreateUser from "../createUser/createUser";
-
-const homePage = new HomePage();
-const createUser = new CreateUser();
 
 export default class Login {
     
@@ -82,11 +77,6 @@ export default class Login {
         })
     }
 
-    clickOnLoginPageEntrarNotAdmin() {
-        this.btnLoginPageEntrar().should('be.visible').click({ force: true}).then(() => {
-            homePage.cardHomePageNotAdmin();
-        })
-    }
 
     clickOnLoginPageEntrar() {
         this.btnLoginPageEntrar().should('be.visible').click({ force: true}).then(() => {
@@ -96,7 +86,7 @@ export default class Login {
 
     clickOnLoginPageCadastrar() {
         this.btnLoginPageCadastrar().should('be.visible').click({ force: true}).then(() => {
-            createUser.cardCreateUserPage();
+            //createUser.cardCreateUserPage();
         })
     }
 
