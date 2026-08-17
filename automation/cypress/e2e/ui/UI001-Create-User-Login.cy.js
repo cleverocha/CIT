@@ -15,7 +15,7 @@ describe("UI001 - Create User & Login", () => {
             cy.testDataCreateUser();
         });
 
-        it.skip('UI001.1 - Login & Create user page validation flow', () => {
+        it('UI001.1 - Login & Create user page validation flow', () => {
                 cy.openLoginPage();
                 login.cardLoginPage();
                 login.clickOnLoginPageCadastrar();
@@ -63,5 +63,50 @@ describe("UI001 - Create User & Login", () => {
             })
         })
 
-       }) 
+    })
+    
+    context("UI002 - Create User & Login - Mandatory fields scenarios", () => {
+
+       // "Generate test data"
+        beforeEach(() => {
+            cy.testDataCreateUser();
+        });
+
+        it('UI002.1 - Create user page - Nome Mandatory fields validation flow', () => {
+            cy.fixture('testDataCreateUser').then((userData) => {
+                cy.log(JSON.stringify(userData, null, 2));
+                cy.openLoginPage();
+                login.cardLoginPage();
+                login.clickOnLoginPageCadastrar();
+                createUser.enterCreateUserPageEmail(userData.email);
+                createUser.enterCreateUserPagePassword(userData.password);
+                createUser.clickOnCreateUserPageMandatoryFields('Nome');              
+        })
+        })
+
+        it('UI002.2 - Create user page - Email Mandatory fields validation flow', () => {
+            cy.fixture('testDataCreateUser').then((userData) => {
+                cy.log(JSON.stringify(userData, null, 2));
+                cy.openLoginPage();
+                login.cardLoginPage();
+                login.clickOnLoginPageCadastrar();
+                createUser.enterCreateUserPageName(userData.userName);
+                createUser.enterCreateUserPagePassword(userData.password);
+                createUser.clickOnCreateUserPageMandatoryFields('Email');              
+            })
+        })
+
+        it('UI002.3 - Create user page - Password Mandatory fields validation flow', () => {
+            cy.fixture('testDataCreateUser').then((userData) => {
+                cy.log(JSON.stringify(userData, null, 2));
+                cy.openLoginPage();
+                login.cardLoginPage();
+                login.clickOnLoginPageCadastrar();
+                createUser.enterCreateUserPageName(userData.userName);
+                createUser.enterCreateUserPageEmail(userData.email);
+                createUser.clickOnCreateUserPageMandatoryFields('Password');              
+            })
+        })
+
+    })
 })

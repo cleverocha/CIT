@@ -15,4 +15,4 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
-//import './hook'
+import 'cypress-mochawesome-reporter/register'

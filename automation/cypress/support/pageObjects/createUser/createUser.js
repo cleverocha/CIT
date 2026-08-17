@@ -125,4 +125,10 @@ export default class CreateUser {
         })
     }
 
+    clickOnCreateUserPageMandatoryFields(fieldName) {
+        this.btnCreateUserPageCadastrar().should('be.visible').click({ force: true}).then(() => {
+            this.lblCreateUserPageText(`${fieldName} é obrigatório`)
+        })
+    }
+
 }
