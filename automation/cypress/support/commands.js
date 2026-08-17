@@ -50,16 +50,11 @@ Cypress.Commands.add("statusCodeValidate", (currentStatus, expectedStatus) => {
 });
 
 Cypress.Commands.add('testDataCreateUser', () => {
-  cy.writeFile('cypress/fixtures/testDataCreateUser.json', {
-    'user':Cypress._.times(1, () => {
-      return {
-        'email':`${faker.internet.email()}`,
-        'userName':`${faker.internet.userName()}`,
-        'password': `${faker.string.alpha(8)}`
-      }
-    })
-  })
-
+  return cy.writeFile('cypress/fixtures/testDataCreateUser.json', {
+        email:`${faker.internet.email()}`,
+        userName:`${faker.internet.userName()}`,
+        password: `${faker.string.alpha(8)}`
+      })
 });
 
 Cypress.Commands.add("getCurrentTestData", () => {
@@ -87,18 +82,18 @@ Cypress.Commands.add("loginViaAPI", (userEmail, userPassword) => {
     });
 });
 
-Cypress.Commands.add("postUsers", (userName, userEmail, userPassword, isAdm = "false") => {
-    cy.request({
-        method: "POST",
-        url: `${Cypress.env("baseUrl")}usuarios`,
-        body: { nome: userName, email: userEmail, password: userPassword, administrador: isAdm},
-        failOnStatusCode: false,
-       headers: {
-            "Content-Type": "application/json",
-        }
-    }).then((postUsersResponse) => {
-        return postUsersResponse;
-    });
+Cypress.Commands.add("postUsers", (userData, isAdm = "false") => {
+        cy.request({
+            method: "POST",
+            url: `${Cypress.env("baseUrl")}usuarios`,
+            body: { nome: userData.userName, email: userData.email, password: userData.password, administrador: isAdm},
+            failOnStatusCode: false,
+        headers: {
+                "Content-Type": "application/json",
+            }
+        }).then((postUsersResponse) => {
+            return postUsersResponse;
+        });
 });
 
 Cypress.Commands.add("postUsersMandatory", (userName, userEmail, userPassword, isAdm = "false") => {
