@@ -152,7 +152,37 @@ export default class HomePage {
 
     // Actions
 
-    clickOnHomePageLogout() {
+    clickOnHomePageNavBarCadastrarUsuarios() {
+        this.btnHomePageNavBarCadastrarUsuarios().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
+
+    clickOnHomePageNavBarListarUsuarios() {
+        this.btnHomePageNavBarListarUsuarios().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
+
+    clickOnHomePageNavBarCadastrarProdutos() {
+        this.btnHomePageNavBarCadastrarProdutos().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
+
+    clickOnHomePageNavBarListarProdutos() {
+        this.btnHomePageNavBarListarProdutos().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
+
+    clickOnHomePageNavBarRelatorios() {
+        this.btnHomePageNavBarRelatorios().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
+
+    clickOnHomePageNavBarLogout() {
         this.btnHomePageNavBarLogout().should('be.visible').click({ force: true}).then(() => {
             loginPage.cardLoginPage()
         })

@@ -20,10 +20,11 @@ describe("UI001 - Create User & Login", () => {
                 login.cardLoginPage();
                 login.clickOnLoginPageCadastrar();
                 createUser.clickOnCreateUserPageEntrar();              
-        })
+        });
 
         it('UI001.2 - User Adm - Create User & Login validation flow', () => {
             cy.fixture('testDataCreateUser').then((userData) => {
+                delete userData['administrador'];
                 cy.log(JSON.stringify(userData, null, 2));
                 cy.openLoginPage();
                 login.cardLoginPage();
@@ -34,17 +35,18 @@ describe("UI001 - Create User & Login", () => {
                 createUser.enterCreateUserPagePassword(userData.password);
                 createUser.clickOnCreateUserPageAdminCheckbox();
                 createUser.clickOnCreateUserPageCadastrarAdmin(userData.userName);
-                homePage.clickOnHomePageLogout();
+                homePage.clickOnHomePageNavBarLogout();
                 login.enterLoginPageEmail(userData.email);
                 login.enterLoginPagePassword(userData.password);
                 login.clickOnLoginPageEntrar();
                 homePage.cardHomePageAdmin(userData.userName);
-                homePage.clickOnHomePageLogout();
-            })
-        })
+                homePage.clickOnHomePageNavBarLogout();
+            });
+        });
 
         it('UI001.3 - User NOT Adm- Create User & Login validation flow', () => {
             cy.fixture('testDataCreateUser').then((userData) => {
+                delete userData['administrador'];
                 cy.log(JSON.stringify(userData, null, 2));
                 cy.openLoginPage();
                 login.cardLoginPage();
@@ -54,16 +56,15 @@ describe("UI001 - Create User & Login", () => {
                 createUser.enterCreateUserPageEmail(userData.email);
                 createUser.enterCreateUserPagePassword(userData.password);
                 createUser.clickOnCreateUserPageCadastrarNotAdmin();
-                homePage.clickOnHomePageLogout();
+                homePage.clickOnHomePageNavBarLogout();
                 login.enterLoginPageEmail(userData.email);
                 login.enterLoginPagePassword(userData.password);
                 login.clickOnLoginPageEntrar();
                 homePage.cardHomePageNotAdmin();
-                homePage.clickOnHomePageLogout();
-            })
-        })
-
-    })
+                homePage.clickOnHomePageNavBarLogout();
+            });
+        });
+    });
     
     context("UI002 - Create User & Login - Mandatory fields scenarios", () => {
 
@@ -74,6 +75,7 @@ describe("UI001 - Create User & Login", () => {
 
         it('UI002.1 - Create user page - Nome Mandatory fields validation flow', () => {
             cy.fixture('testDataCreateUser').then((userData) => {
+                delete userData['administrador'];
                 cy.log(JSON.stringify(userData, null, 2));
                 cy.openLoginPage();
                 login.cardLoginPage();
@@ -81,11 +83,12 @@ describe("UI001 - Create User & Login", () => {
                 createUser.enterCreateUserPageEmail(userData.email);
                 createUser.enterCreateUserPagePassword(userData.password);
                 createUser.clickOnCreateUserPageMandatoryFields('Nome');              
-        })
-        })
+            });
+        });
 
         it('UI002.2 - Create user page - Email Mandatory fields validation flow', () => {
             cy.fixture('testDataCreateUser').then((userData) => {
+                delete userData['administrador'];
                 cy.log(JSON.stringify(userData, null, 2));
                 cy.openLoginPage();
                 login.cardLoginPage();
@@ -93,11 +96,12 @@ describe("UI001 - Create User & Login", () => {
                 createUser.enterCreateUserPageName(userData.userName);
                 createUser.enterCreateUserPagePassword(userData.password);
                 createUser.clickOnCreateUserPageMandatoryFields('Email');              
-            })
-        })
+            });
+        });
 
         it('UI002.3 - Create user page - Password Mandatory fields validation flow', () => {
             cy.fixture('testDataCreateUser').then((userData) => {
+                delete userData['administrador'];
                 cy.log(JSON.stringify(userData, null, 2));
                 cy.openLoginPage();
                 login.cardLoginPage();
@@ -105,9 +109,9 @@ describe("UI001 - Create User & Login", () => {
                 createUser.enterCreateUserPageName(userData.userName);
                 createUser.enterCreateUserPageEmail(userData.email);
                 createUser.clickOnCreateUserPageMandatoryFields('Password');              
-            })
-        })
+            });
+        });
 
-    })
+    });
 
-})
+});

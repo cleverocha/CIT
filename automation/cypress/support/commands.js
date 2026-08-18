@@ -54,11 +54,12 @@ Cypress.Commands.add("statusCodeValidate", (currentStatus, expectedStatus) => {
     expect(currentStatus).to.be.eq(expectedStatus);
 });
 
-Cypress.Commands.add('testDataCreateUser', () => {
+Cypress.Commands.add('testDataCreateUser', (isAdmin="true") => {
   return cy.writeFile('cypress/fixtures/testDataCreateUser.json', {
         email:`${faker.internet.email()}`,
         userName:`${faker.internet.userName()}`,
-        password: `${faker.string.alpha(8)}`
+        password: `${faker.string.alpha(8)}`,
+        administrador: isAdmin
       })
 });
 
@@ -69,11 +70,19 @@ Cypress.Commands.add("openLoginPage", () => {
 
 });
 
-Cypress.Commands.add("openBackgroundHomePage", (isAdmin="false") => {
+Cypress.Commands.add("openLoggedHomePage", () => {
+    if (isAdmin=="false") {
+            cy.visit(`${Cypress.env("baseUrlFront")}home`)    
+        } else {
+            cy.visit(`${Cypress.env("baseUrlFront")}admin/home`)
+        }
+});
+
+Cypress.Commands.add("openBackgroundHomePage", () => {
     
-    cy.createUserLoginSession(isAdmin).then((userData) => {
+    cy.createUserLoginSession().then((userData) => {
         
-        if (isAdmin=="false") {
+        if (userData.administrador=="false") {
             cy.visit(`${Cypress.env("baseUrlFront")}home`).then(() => {
             homePage.cardHomePageNotAdmin();
             });
@@ -99,60 +108,52 @@ Cypress.Commands.add("loginViaAPI", (userEmail, userPassword) => {
     });
 });
 
-Cypress.Commands.add("createUserLoginViaAPI", (isAdmin="false") => {
-
-    cy.testDataCreateUser().then(() => {
-        cy.fixture('testDataCreateUser').then((userData) => {
-            cy.log(JSON.stringify(userData, null, 2));
-            cy.postUsers(userData, isAdmin).then((postUserResponse) => {
-                cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
-                        
-                    cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
-                        cy.statusCodeValidate(getUserData.status, 200);
-                        expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
-                        expect(userData.userName).to.be.eq(getUserData.body.nome);
-                        expect(userData.email).to.be.eq(getUserData.body.email);
-                        expect(userData.password).to.be.eq(getUserData.body.password);
-                    });
+Cypress.Commands.add("createUserLoginViaAPI", () => {
+    cy.fixture('testDataCreateUser').then((userData) => {
+        cy.log(JSON.stringify(userData, null, 2));
+        cy.postUsers(userData).then((postUserResponse) => {
+            cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
+                            
+                cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
+                    cy.statusCodeValidate(getUserData.status, 200);
+                    expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
+                    expect(userData.userName).to.be.eq(getUserData.body.nome);
+                    expect(userData.email).to.be.eq(getUserData.body.email);
+                    expect(userData.password).to.be.eq(getUserData.body.password);
                 });
-            }).then(() => {
-                    cy.loginViaAPI(userData.email, userData.password).then((loginResponse) => {
-                    cy.statusCodeValidate(loginResponse.status, 200);
-                    })
-                })
+            });
+        }).then(() => {
+            cy.loginViaAPI(userData.email, userData.password).then((loginResponse) => {
+                cy.statusCodeValidate(loginResponse.status, 200);
+            })
         })
-    })
-    
+})
 });
 
-Cypress.Commands.add("createUserLoginSession", (isAdmin="false") => {
-
-    cy.testDataCreateUser().then(() => {
-
-        cy.fixture('testDataCreateUser').then((userData) => {
-            cy.log(JSON.stringify(userData, null, 2));
+Cypress.Commands.add("createUserLoginSession", () => {
+    cy.fixture('testDataCreateUser').then((userData) => {
+        cy.log(JSON.stringify(userData, null, 2));
            
-            cy.postUsers(userData, isAdmin).then((postUserResponse) => {
+        cy.postUsers(userData).then((postUserResponse) => {
                 
-                cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
+            cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
                         
-                    cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
-                        cy.statusCodeValidate(getUserData.status, 200);
-                        expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
-                        expect(userData.userName).to.be.eq(getUserData.body.nome);
-                        expect(userData.email).to.be.eq(getUserData.body.email);
-                        expect(userData.password).to.be.eq(getUserData.body.password);
-                    });
+                cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
+                    cy.statusCodeValidate(getUserData.status, 200);
+                    expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
+                    expect(userData.userName).to.be.eq(getUserData.body.nome);
+                    expect(userData.email).to.be.eq(getUserData.body.email);
+                    expect(userData.password).to.be.eq(getUserData.body.password);
                 });
-                
-            }).then(() => {
-                    cy.loginSessionAPI(userData.email, userData.password, userData.userName)
-                    
-            }).then(() => {
-                return userData;
             });
+                
+        }).then(() => {
+            cy.loginSessionAPI(userData.email, userData.password, userData.userName)
+                    
+        }).then(() => {
+            return userData;
+        });
             
-        })
     })
     
 });
@@ -187,11 +188,11 @@ Cypress.Commands.add("loginSessionAPI", (userEmail, userPassword, userName) => {
     
 });
 
-Cypress.Commands.add("postUsers", (userData, isAdm="false") => {
+Cypress.Commands.add("postUsers", (userData) => {
         cy.request({
             method: "POST",
             url: `${Cypress.env("baseUrl")}usuarios`,
-            body: { nome: userData.userName, email: userData.email, password: userData.password, administrador: isAdm},
+            body: { nome: userData.userName, email: userData.email, password: userData.password, administrador: userData.administrador},
             failOnStatusCode: false,
         headers: {
                 "Content-Type": "application/json",
@@ -199,20 +200,6 @@ Cypress.Commands.add("postUsers", (userData, isAdm="false") => {
         }).then((postUsersResponse) => {
             return postUsersResponse;
         });
-});
-
-Cypress.Commands.add("postUsersMandatory", (userName, userEmail, userPassword, isAdm = "false") => {
-    cy.request({
-        method: "POST",
-        url: `${Cypress.env("baseUrl")}usuarios`,
-        body: { nome: userName, email: userEmail, password: userPassword, administrador: isAdm},
-        failOnStatusCode: false,
-       headers: {
-            "Content-Type": "application/json",
-        }
-    }).then((postUsersResponse) => {
-        return postUsersResponse;
-    });
 });
 
 Cypress.Commands.add("getUserByID", (userID) => {
