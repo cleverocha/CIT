@@ -1,4 +1,6 @@
 const { defineConfig } = require("cypress");
+//const { reportMerger } = require("./report-merger"); --- need to review
+const { beforeRunHook, afterRunHook } = require("cypress-mochawesome-reporter/lib");
 
 module.exports = defineConfig({
   allowCypressEnv: true,
@@ -6,6 +8,16 @@ module.exports = defineConfig({
   e2e: {
     setupNodeEvents(on, config) {
       // implement node event listeners here
+      on('before:run', async (details) => {
+        console.log('override before:run');
+        await beforeRunHook(details);
+      });
+
+      on('after:run', async () => {
+        console.log('override after:run');
+        await afterRunHook();
+        await reportMerger();
+      });
     }
   },
   "env": {
