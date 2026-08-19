@@ -1,7 +1,7 @@
 const path = require('path');
 const { mergeFiles } = require('junit-report-merger');
 
-async function ReportMerger() {
+async function reportMerger() {
     console.log(__dirname)
     const outputFile = path.join(__dirname, '../reports', 'junit.xml')
     const inputFiles = ['../cypress/reports/junit/*.xml']
@@ -9,8 +9,8 @@ async function ReportMerger() {
     try {
         await mergeFiles(outputFile, inputFiles)
         console.log('Junit reports merged, check cypress/reports/junit.xml')
-    } catch (err) {
-        console.log(err)
+    } catch (error) {
+        console.log(error)
     }
 };
 

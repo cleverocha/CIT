@@ -9,10 +9,14 @@ cypress/videos/
 cypress/screenshots/
 cypress/fixtures/
 
+
 # Relatórios de testes (se usar Mocha, Extent, Cypress Cloud etc.)
 cypress/reports/
 .nyc_output/
 coverage/
+# Ignore any specific XML report file anywhere in the project
+test-results.xml
+*.xml
 
 # Arquivos de ambiente e credenciais (Senhas e Chaves de API)
 .env
