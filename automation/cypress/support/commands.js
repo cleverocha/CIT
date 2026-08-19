@@ -54,7 +54,7 @@ Cypress.Commands.add("statusCodeValidate", (currentStatus, expectedStatus) => {
     expect(currentStatus).to.be.eq(expectedStatus);
 });
 
-Cypress.Commands.add('testDataCreateUser', (isAdmin="true") => {
+Cypress.Commands.add('testDataCreateUser', (isAdmin="false") => {
   return cy.writeFile('cypress/fixtures/testDataCreateUser.json', {
         email:`${faker.internet.email()}`,
         userName:`${faker.internet.userName()}`,
@@ -70,28 +70,23 @@ Cypress.Commands.add("openLoginPage", () => {
 
 });
 
-Cypress.Commands.add("openLoggedHomePage", () => {
-    if (isAdmin=="false") {
-            cy.visit(`${Cypress.env("baseUrlFront")}home`)    
-        } else {
-            cy.visit(`${Cypress.env("baseUrlFront")}admin/home`)
-        }
-});
-
 Cypress.Commands.add("openBackgroundHomePage", () => {
-    
-    cy.createUserLoginSession().then((userData) => {
+
+    cy.fixture('testDataCreateUser').then((userData) => {
+        cy.log(JSON.stringify(userData, null, 2));
+
+        cy.loginSessionAPI(userData.email, userData.password, userData.userName);
+
+        cy.wait(500).then(() => {
+            if (userData.administrador=="true") {
+                cy.visit(`${Cypress.env("baseUrlFront")}admin/home`)    
+            } else {
+                cy.visit(`${Cypress.env("baseUrlFront")}home`)
+            }
+        });
         
-        if (userData.administrador=="false") {
-            cy.visit(`${Cypress.env("baseUrlFront")}home`).then(() => {
-            homePage.cardHomePageNotAdmin();
-            });
-        } else {
-            cy.visit(`${Cypress.env("baseUrlFront")}admin/home`).then(() => {
-            homePage.cardHomePageAdmin(userData.userName);
-            });
-        }
-    })
+    });
+    
 });
 
 Cypress.Commands.add("loginViaAPI", (userEmail, userPassword) => {
@@ -159,11 +154,6 @@ Cypress.Commands.add("createUserLoginSession", () => {
 });
 
 Cypress.Commands.add("loginSessionAPI", (userEmail, userPassword, userName) => {
-    cy.clearAllCookies();
-    cy.clearCookies();
-    cy.clearAllLocalStorage();
-    cy.clearLocalStorage();
-    cy.clearAllSessionStorage()
 
     cy.session([userEmail, userPassword, userName], () => {
 

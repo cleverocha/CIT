@@ -121,8 +121,14 @@ export default class CreateUser {
 
     clickOnCreateUserPageCadastrarAdmin(userName) {
         this.btnCreateUserPageCadastrar().should('be.visible').click({ force: true}).then(() => {
-            homePage.cardHomePageAdmin(userName);
-        })
+            cy.wait(1000).then(() => {
+                homePage.cardHomePageAdmin(userName);
+            });
+        });
+    }
+
+    clickOnCreateUserPageCadastrarError() {
+        this.btnCreateUserPageCadastrar().should('be.visible').click({ force: true});
     }
 
     clickOnCreateUserPageMandatoryFields(fieldName) {

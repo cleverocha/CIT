@@ -45,7 +45,7 @@ export default class HomePage {
         return cy.get('[data-testid="home"]');
     }
 
-    btnHomePageNavBarListaCompras() {
+    btnHomePageNavBarListarCompras() {
         return cy.get('[data-testid="lista-de-compras"]');
     }
 
@@ -111,7 +111,7 @@ export default class HomePage {
     cardHomePageNotAdmin() {
         this.imgHomePageLogo();
         this.btnHomePageNavBarHome();
-        this.btnHomePageNavBarListaCompras();
+        this.btnHomePageNavBarListarCompras();
         this.btnHomePageNavBarCarrinho();
         this.btnHomePageNavBarLogout();
         this.lblHomePageText('Serverest Store');
@@ -151,6 +151,18 @@ export default class HomePage {
     }
 
     // Actions
+
+    clickOnHomePageNavBarListarCompras() {
+        this.btnHomePageNavBarListarCompras().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
+
+    clickOnHomePageNavBarCarrinho() {
+        this.btnHomePageNavBarCarrinho().should('be.visible').click({ force: true}).then(() => {
+            // Validate the loaded page.
+        })
+    }
 
     clickOnHomePageNavBarCadastrarUsuarios() {
         this.btnHomePageNavBarCadastrarUsuarios().should('be.visible').click({ force: true}).then(() => {

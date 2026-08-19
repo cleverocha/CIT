@@ -3,7 +3,7 @@ describe("API001 - Create User & Login", () => {
 
     context("API001 - Create User & Login - Successful scenarios", () => {
 
-        it(`API001.1 - User Adm - Create user and perform system login`, () => {
+        it("API001.1 - User Adm - Create user and perform system login", () => {
             cy.testDataCreateUser("true").then(() => {
                 cy.createUserLoginViaAPI();
             });
@@ -11,7 +11,7 @@ describe("API001 - Create User & Login", () => {
             
         });
 
-        it(`API001.2 - User NOT Adm - Create user and perform system login`, () => {
+        it("API001.2 - User NOT Adm - Create user and perform system login", () => {
             cy.testDataCreateUser().then(() => {
                 cy.createUserLoginViaAPI();
             });
@@ -26,7 +26,7 @@ describe("API001 - Create User & Login", () => {
             cy.testDataCreateUser();
         });
 
-        it(`API002.1 - User Adm - Create user without the userName`, () => {
+        it("API002.1 - User Adm - Create user without the userName", () => {
 
             cy.fixture('testDataCreateUser').then((userData) => {
                 userData.userName = "";
@@ -41,7 +41,7 @@ describe("API001 - Create User & Login", () => {
             });
         });
 
-        it(`API002.2 - User Adm - Create user without the email`, () => {
+        it("API002.2 - User Adm - Create user without the email", () => {
 
             cy.fixture('testDataCreateUser').then((userData) => {
                 userData.email = "";
@@ -56,7 +56,7 @@ describe("API001 - Create User & Login", () => {
             });
         });
 
-        it(`API002.3 - User Adm - Create user without the password`, () => {
+        it("API002.3 - User Adm - Create user without the password", () => {
 
             cy.fixture('testDataCreateUser').then((userData) => {
                 userData.password = "";
@@ -71,7 +71,7 @@ describe("API001 - Create User & Login", () => {
             });
         });
          
-        it(`API002.4 - User Adm - Create user with all mandatory fields empty`, () => {
+        it("API002.4 - User Adm - Create user with all mandatory fields empty", () => {
 
             cy.fixture('testDataCreateUser').then((userData) => {
                 userData.userName = "";
@@ -93,7 +93,7 @@ describe("API001 - Create User & Login", () => {
 
     context("API003 - Create User & Login - Exception scenarios", () => {
 
-        it.only(`API003.1 - User Adm - Create user and perform unique constraint validation `, () => {
+        it("API003.1 - User Adm - Create user and perform unique constraint validation", () => {
             cy.testDataCreateUser("true").then(() => {
                 cy.createUserLoginViaAPI().then(() => {
                     cy.fixture('testDataCreateUser').then((userData) => {
