@@ -113,15 +113,26 @@ export default class CreateUser {
     }
 
     clickOnCreateUserPageCadastrarNotAdmin() {
+        cy.intercept("GET", `${Cypress.env("baseUrl")}usuarios`, (request) => {
+                return request;
+            }).as("getUsuarios");
+
         this.btnCreateUserPageCadastrar().should('be.visible').click({ force: true}).then(() => {
             this.lblCreateUserPageText('Cadastro realizado com sucesso');
-            homePage.cardHomePageNotAdmin();
-        })
+            cy.wait("@getUsuarios").then(() => {
+                homePage.cardHomePageNotAdmin();
+            });
+        });
     }
 
     clickOnCreateUserPageCadastrarAdmin(userName) {
+        cy.intercept("GET", `${Cypress.env("baseUrl")}usuarios`, (request) => {
+                return request;
+            }).as("getUsuarios");
+
         this.btnCreateUserPageCadastrar().should('be.visible').click({ force: true}).then(() => {
-            cy.wait(1000).then(() => {
+            this.lblCreateUserPageText('Cadastro realizado com sucesso');
+            cy.wait("@getUsuarios").then(() => {
                 homePage.cardHomePageAdmin(userName);
             });
         });
