@@ -34,7 +34,8 @@ const loginPage = new Login();
 const homePage = new HomePage();
 
 Cypress.Commands.add("schemaValidate", (schemaName, data) => {
-    const schema = require(`../support/contracts/${schemaName.split(".")[0]}/${schemaName}.json`);
+    //const schema = require(`../support/contracts/${schemaName.split(".")[0]}/${schemaName}.json`);
+    const schema = require(`../support/contracts/${schemaName}.json`);
 
     const validate = ajv.compile(schema);
     const isValid = validate(data);
@@ -107,9 +108,11 @@ Cypress.Commands.add("createUserLoginViaAPI", () => {
     cy.fixture('testDataCreateUser').then((userData) => {
         cy.log(JSON.stringify(userData, null, 2));
         cy.postUsers(userData).then((postUserResponse) => {
+            cy.schemaValidate("create.user.success", postUserResponse.body);
             cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
                             
                 cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
+                    cy.schemaValidate("get.user.byid.success", getUserData.body);
                     cy.statusCodeValidate(getUserData.status, 200);
                     expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
                     expect(userData.userName).to.be.eq(getUserData.body.nome);
@@ -119,6 +122,7 @@ Cypress.Commands.add("createUserLoginViaAPI", () => {
             });
         }).then(() => {
             cy.loginViaAPI(userData.email, userData.password).then((loginResponse) => {
+                cy.schemaValidate("login.success", loginResponse.body);
                 cy.statusCodeValidate(loginResponse.status, 200);
             })
         })
@@ -130,10 +134,11 @@ Cypress.Commands.add("createUserLoginSession", () => {
         cy.log(JSON.stringify(userData, null, 2));
            
         cy.postUsers(userData).then((postUserResponse) => {
-                
+            cy.schemaValidate("create.user.success", postUserResponse.body);    
             cy.statusCodeValidate(postUserResponse.status, 201).then(() => {
                         
                 cy.getUserByID(postUserResponse.body._id).then((getUserData) => {
+                    cy.schemaValidate("get.user.byid.success", getUserData.body);
                     cy.statusCodeValidate(getUserData.status, 200);
                     expect(postUserResponse.body._id).to.be.eq(getUserData.body._id);
                     expect(userData.userName).to.be.eq(getUserData.body.nome);
