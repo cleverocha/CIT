@@ -1,0 +1,30 @@
+# Dependências do Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Arquivos gerados pelo Cypress (Vídeos e Capturas de Tela)
+cypress/videos/
+cypress/screenshots/
+cypress/fixtures/
+
+
+# Relatórios de testes (se usar Mocha, Extent, Cypress Cloud etc.)
+cypress/reports/
+.nyc_output/
+coverage/
+# Ignore any specific XML report file anywhere in the project
+test-results.xml
+*.xml
+
+# Arquivos de ambiente e credenciais (Senhas e Chaves de API)
+.env
+.env.local
+cypress.env.json
+
+# Arquivos do sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
